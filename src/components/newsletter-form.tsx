@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useMutation, useServerFn } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { CheckCircle2, LoaderCircle } from "lucide-react";
 import { subscribeNewsletter } from "@/lib/portal.functions";
