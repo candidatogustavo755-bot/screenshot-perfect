@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797548530009,
+      "tag": "0000_create_jornal_popular_portal",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797548622424,
+      "tag": "0001_add_public_author_and_popularity",
+      "breakpoints": true
+    }
+  ]
+}
