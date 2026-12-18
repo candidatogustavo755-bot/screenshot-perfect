@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the category destination used by article breadcrumbs", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes("/editoria/politica");
+
+    expect(matches.at(-1)?.routeId).toBe("/editoria/$slug");
+    expect(matches.at(-1)?.params).toMatchObject({ slug: "politica" });
+  });
 });
