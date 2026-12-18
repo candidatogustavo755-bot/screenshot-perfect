@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { supabase } from "@/integrations/supabase/client";
+import { createPublicClient } from "./public-client.server";
 import { ARTICLE_SELECT, type Article, type SocialLinks } from "./editorial.types";
 import { resolveMediaUrl, resolveRecordMedia } from "./media.server";
 
@@ -10,6 +10,7 @@ function required<T>(data: T | null, error: { message: string } | null) {
 }
 
 export const getLayoutData = createServerFn({ method: "GET" }).handler(async () => {
+  const supabase = createPublicClient();
   const [navigationResult, socialResult, liveResult] = await Promise.all([
     supabase.from("navigation_items").select("id,menu,label,destination,position,visible").eq("visible", true).order("position"),
     supabase.from("site_settings").select("value").eq("key", "social_links").maybeSingle(),
@@ -23,6 +24,7 @@ export const getLayoutData = createServerFn({ method: "GET" }).handler(async () 
 });
 
 export const getHomeData = createServerFn({ method: "GET" }).handler(async () => {
+  const supabase = createPublicClient();
   const [articlesResult, teamsResult, adsResult, categoriesResult, popularResult] = await Promise.all([
     supabase.from("articles").select(ARTICLE_SELECT).eq("status", "published").order("published_at", { ascending: false }).limit(30),
     supabase.from("teams").select("id,name,role,bio,photo_url,profile_url,active,position").eq("active", true).order("position"),
@@ -51,6 +53,7 @@ const slugInput = z.object({ slug: z.string().trim().min(1).max(160).regex(/^[a-
 export const getCategoryData = createServerFn({ method: "GET" })
   .inputValidator((data) => slugInput.extend({ kind: z.enum(["editorial", "city"]) }).parse(data))
   .handler(async ({ data }) => {
+    const supabase = createPublicClient();
     const category = await supabase.from("categories").select("id,name,slug,kind,position,visible").eq("slug", data.slug).eq("kind", data.kind).eq("visible", true).maybeSingle();
     if (category.error) throw new Error(category.error.message);
     if (!category.data) return null;
@@ -64,6 +67,7 @@ export const getCategoryData = createServerFn({ method: "GET" })
 export const getArticleData = createServerFn({ method: "GET" })
   .inputValidator((data) => slugInput.parse(data))
   .handler(async ({ data }) => {
+    const supabase = createPublicClient();
     const result = await supabase.from("articles").select(ARTICLE_SELECT).eq("status", "published").eq("slug", data.slug).maybeSingle();
     if (result.error) throw new Error(result.error.message);
     if (!result.data) return null;
@@ -95,6 +99,7 @@ const searchInput = z.object({
 export const searchArticles = createServerFn({ method: "GET" })
   .inputValidator((data) => searchInput.parse(data))
   .handler(async ({ data }) => {
+    const supabase = createPublicClient();
     let query = supabase.from("articles").select(ARTICLE_SELECT).eq("status", "published").order("published_at", { ascending: false }).limit(50);
     const cleanTerm = data.q.replace(/[%,().]/g, " ").trim();
     if (cleanTerm) query = query.or(`title.ilike.%${cleanTerm}%,subtitle.ilike.%${cleanTerm}%,content.ilike.%${cleanTerm}%,author_name.ilike.%${cleanTerm}%`);
@@ -116,6 +121,7 @@ export const searchArticles = createServerFn({ method: "GET" })
   });
 
 export const getLivePage = createServerFn({ method: "GET" }).handler(async () => {
+  const supabase = createPublicClient();
   const result = await supabase.from("live_streams").select("id,active,title,video_url,channel_url,video_id,redirect_url,display_mode,auto_detect").eq("active", true).order("updated_at", { ascending: false }).limit(1).maybeSingle();
   if (result.error) throw new Error(result.error.message);
   return result.data;
@@ -124,6 +130,7 @@ export const getLivePage = createServerFn({ method: "GET" }).handler(async () =>
 export const getInstitutionalPage = createServerFn({ method: "GET" })
   .inputValidator((data) => slugInput.parse(data))
   .handler(async ({ data }) => {
+    const supabase = createPublicClient();
     const result = await supabase.from("institutional_pages").select("id,slug,title,content").eq("slug", data.slug).eq("published", true).maybeSingle();
     if (result.error) throw new Error(result.error.message);
     return result.data;
@@ -243,3 +250,9 @@ export const recordPageView = createServerFn({ method: "POST" })
     });
     return { ok: true as const };
   });
+
+export const getTeamsData = createServerFn({ method: "GET" }).handler(async () => {
+  const supabase = createPublicClient();
+  const result = await supabase.from("teams").select("id,name,role,bio,photo_url,profile_url,active,position").eq("active", true).order("position");
+  return required(result.data, result.error) ?? [];
+});

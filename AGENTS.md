@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portal architecture
+- Public editorial reads use a request-scoped publishable Cloud client in server functions; private work uses authenticated middleware and RLS, so public rendering cannot inherit a browser session.

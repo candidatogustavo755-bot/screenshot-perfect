@@ -11,6 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AoVivoRouteImport } from './routes/ao-vivo'
+import { Route as BuscaRouteImport } from './routes/busca'
+import { Route as EnvieSuaMateriaRouteImport } from './routes/envie-sua-materia'
+import { Route as EquipesRouteImport } from './routes/equipes'
+import { Route as CidadeSlugRouteImport } from './routes/cidade.$slug'
 import { Route as EditoriaSlugRouteImport } from './routes/editoria.$slug'
 import { Route as InstitucionalSlugRouteImport } from './routes/institucional.$slug'
 import { Route as NoticiaSlugRouteImport } from './routes/noticia.$slug'
@@ -23,6 +27,26 @@ const IndexRoute = IndexRouteImport.update({
 const AoVivoRoute = AoVivoRouteImport.update({
   id: '/ao-vivo',
   path: '/ao-vivo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuscaRoute = BuscaRouteImport.update({
+  id: '/busca',
+  path: '/busca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnvieSuaMateriaRoute = EnvieSuaMateriaRouteImport.update({
+  id: '/envie-sua-materia',
+  path: '/envie-sua-materia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EquipesRoute = EquipesRouteImport.update({
+  id: '/equipes',
+  path: '/equipes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CidadeSlugRoute = CidadeSlugRouteImport.update({
+  id: '/cidade/$slug',
+  path: '/cidade/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EditoriaSlugRoute = EditoriaSlugRouteImport.update({
@@ -44,6 +68,10 @@ const NoticiaSlugRoute = NoticiaSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ao-vivo': typeof AoVivoRoute
+  '/busca': typeof BuscaRoute
+  '/envie-sua-materia': typeof EnvieSuaMateriaRoute
+  '/equipes': typeof EquipesRoute
+  '/cidade/$slug': typeof CidadeSlugRoute
   '/editoria/$slug': typeof EditoriaSlugRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/noticia/$slug': typeof NoticiaSlugRoute
@@ -51,6 +79,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ao-vivo': typeof AoVivoRoute
+  '/busca': typeof BuscaRoute
+  '/envie-sua-materia': typeof EnvieSuaMateriaRoute
+  '/equipes': typeof EquipesRoute
+  '/cidade/$slug': typeof CidadeSlugRoute
   '/editoria/$slug': typeof EditoriaSlugRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/noticia/$slug': typeof NoticiaSlugRoute
@@ -59,6 +91,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ao-vivo': typeof AoVivoRoute
+  '/busca': typeof BuscaRoute
+  '/envie-sua-materia': typeof EnvieSuaMateriaRoute
+  '/equipes': typeof EquipesRoute
+  '/cidade/$slug': typeof CidadeSlugRoute
   '/editoria/$slug': typeof EditoriaSlugRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/noticia/$slug': typeof NoticiaSlugRoute
@@ -68,6 +104,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ao-vivo'
+    | '/busca'
+    | '/envie-sua-materia'
+    | '/equipes'
+    | '/cidade/$slug'
     | '/editoria/$slug'
     | '/institucional/$slug'
     | '/noticia/$slug'
@@ -75,6 +115,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/ao-vivo'
+    | '/busca'
+    | '/envie-sua-materia'
+    | '/equipes'
+    | '/cidade/$slug'
     | '/editoria/$slug'
     | '/institucional/$slug'
     | '/noticia/$slug'
@@ -82,6 +126,10 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/ao-vivo'
+    | '/busca'
+    | '/envie-sua-materia'
+    | '/equipes'
+    | '/cidade/$slug'
     | '/editoria/$slug'
     | '/institucional/$slug'
     | '/noticia/$slug'
@@ -90,6 +138,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AoVivoRoute: typeof AoVivoRoute
+  BuscaRoute: typeof BuscaRoute
+  EnvieSuaMateriaRoute: typeof EnvieSuaMateriaRoute
+  EquipesRoute: typeof EquipesRoute
+  CidadeSlugRoute: typeof CidadeSlugRoute
   EditoriaSlugRoute: typeof EditoriaSlugRoute
   InstitucionalSlugRoute: typeof InstitucionalSlugRoute
   NoticiaSlugRoute: typeof NoticiaSlugRoute
@@ -109,6 +161,34 @@ declare module '@tanstack/react-router' {
       path: '/ao-vivo'
       fullPath: '/ao-vivo'
       preLoaderRoute: typeof AoVivoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/busca': {
+      id: '/busca'
+      path: '/busca'
+      fullPath: '/busca'
+      preLoaderRoute: typeof BuscaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/envie-sua-materia': {
+      id: '/envie-sua-materia'
+      path: '/envie-sua-materia'
+      fullPath: '/envie-sua-materia'
+      preLoaderRoute: typeof EnvieSuaMateriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/equipes': {
+      id: '/equipes'
+      path: '/equipes'
+      fullPath: '/equipes'
+      preLoaderRoute: typeof EquipesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cidade/$slug': {
+      id: '/cidade/$slug'
+      path: '/cidade/$slug'
+      fullPath: '/cidade/$slug'
+      preLoaderRoute: typeof CidadeSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/editoria/$slug': {
@@ -138,6 +218,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AoVivoRoute: AoVivoRoute,
+  BuscaRoute: BuscaRoute,
+  EnvieSuaMateriaRoute: EnvieSuaMateriaRoute,
+  EquipesRoute: EquipesRoute,
+  CidadeSlugRoute: CidadeSlugRoute,
   EditoriaSlugRoute: EditoriaSlugRoute,
   InstitucionalSlugRoute: InstitucionalSlugRoute,
   NoticiaSlugRoute: NoticiaSlugRoute,
