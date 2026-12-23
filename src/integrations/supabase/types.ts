@@ -14,6 +14,40 @@ export type Database = {
   }
   public: {
     Tables: {
+      ad_categories: {
+        Row: {
+          ad_id: string
+          category_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          ad_id: string
+          category_id: string
+          created_at?: string
+        }
+        Update: {
+          ad_id?: string
+          category_id?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ad_categories_ad_id_fkey"
+            columns: ["ad_id"]
+            isOneToOne: false
+            referencedRelation: "ads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ad_categories_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ads: {
         Row: {
           active: boolean

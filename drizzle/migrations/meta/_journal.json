@@ -15,6 +15,13 @@
       "when": 1797548622424,
       "tag": "0001_add_public_author_and_popularity",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798063704077,
+      "tag": "0002_add_banner_categories",
+      "breakpoints": true
     }
   ]
 }

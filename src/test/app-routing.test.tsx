@@ -22,4 +22,11 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).toBe("/editoria/$slug");
     expect(matches.at(-1)?.params).toMatchObject({ slug: "politica" });
   });
+
+  it("matches the administrative and access pages", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/admin").at(-1)?.routeId).toBe("/_authenticated/admin");
+    expect(router.matchRoutes("/auth").at(-1)?.routeId).toBe("/auth");
+  });
 });

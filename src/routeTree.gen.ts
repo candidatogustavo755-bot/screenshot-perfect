@@ -10,10 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AoVivoRouteImport } from './routes/ao-vivo'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as EnvieSuaMateriaRouteImport } from './routes/envie-sua-materia'
 import { Route as EquipesRouteImport } from './routes/equipes'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as CidadeSlugRouteImport } from './routes/cidade.$slug'
 import { Route as EditoriaSlugRouteImport } from './routes/editoria.$slug'
 import { Route as InstitucionalSlugRouteImport } from './routes/institucional.$slug'
@@ -24,9 +27,18 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AoVivoRoute = AoVivoRouteImport.update({
   id: '/ao-vivo',
   path: '/ao-vivo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuscaRoute = BuscaRouteImport.update({
@@ -43,6 +55,11 @@ const EquipesRoute = EquipesRouteImport.update({
   id: '/equipes',
   path: '/equipes',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const CidadeSlugRoute = CidadeSlugRouteImport.update({
   id: '/cidade/$slug',
@@ -68,9 +85,11 @@ const NoticiaSlugRoute = NoticiaSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ao-vivo': typeof AoVivoRoute
+  '/auth': typeof AuthRoute
   '/busca': typeof BuscaRoute
   '/envie-sua-materia': typeof EnvieSuaMateriaRoute
   '/equipes': typeof EquipesRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/cidade/$slug': typeof CidadeSlugRoute
   '/editoria/$slug': typeof EditoriaSlugRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
@@ -79,9 +98,11 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ao-vivo': typeof AoVivoRoute
+  '/auth': typeof AuthRoute
   '/busca': typeof BuscaRoute
   '/envie-sua-materia': typeof EnvieSuaMateriaRoute
   '/equipes': typeof EquipesRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/cidade/$slug': typeof CidadeSlugRoute
   '/editoria/$slug': typeof EditoriaSlugRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
@@ -90,10 +111,13 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/ao-vivo': typeof AoVivoRoute
+  '/auth': typeof AuthRoute
   '/busca': typeof BuscaRoute
   '/envie-sua-materia': typeof EnvieSuaMateriaRoute
   '/equipes': typeof EquipesRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/cidade/$slug': typeof CidadeSlugRoute
   '/editoria/$slug': typeof EditoriaSlugRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
@@ -104,9 +128,11 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ao-vivo'
+    | '/auth'
     | '/busca'
     | '/envie-sua-materia'
     | '/equipes'
+    | '/admin'
     | '/cidade/$slug'
     | '/editoria/$slug'
     | '/institucional/$slug'
@@ -115,9 +141,11 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/ao-vivo'
+    | '/auth'
     | '/busca'
     | '/envie-sua-materia'
     | '/equipes'
+    | '/admin'
     | '/cidade/$slug'
     | '/editoria/$slug'
     | '/institucional/$slug'
@@ -125,10 +153,13 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/ao-vivo'
+    | '/auth'
     | '/busca'
     | '/envie-sua-materia'
     | '/equipes'
+    | '/_authenticated/admin'
     | '/cidade/$slug'
     | '/editoria/$slug'
     | '/institucional/$slug'
@@ -137,7 +168,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AoVivoRoute: typeof AoVivoRoute
+  AuthRoute: typeof AuthRoute
   BuscaRoute: typeof BuscaRoute
   EnvieSuaMateriaRoute: typeof EnvieSuaMateriaRoute
   EquipesRoute: typeof EquipesRoute
@@ -156,11 +189,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ao-vivo': {
       id: '/ao-vivo'
       path: '/ao-vivo'
       fullPath: '/ao-vivo'
       preLoaderRoute: typeof AoVivoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/busca': {
@@ -183,6 +230,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/equipes'
       preLoaderRoute: typeof EquipesRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/cidade/$slug': {
       id: '/cidade/$slug'
@@ -215,9 +269,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AoVivoRoute: AoVivoRoute,
+  AuthRoute: AuthRoute,
   BuscaRoute: BuscaRoute,
   EnvieSuaMateriaRoute: EnvieSuaMateriaRoute,
   EquipesRoute: EquipesRoute,

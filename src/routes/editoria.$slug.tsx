@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArticleCard } from "@/components/article-card";
+import { BannerSlot } from "@/components/banner-slot";
 import { getCategoryData } from "@/lib/portal.functions";
 
 export const Route = createFileRoute("/editoria/$slug")({
@@ -30,18 +31,20 @@ export const Route = createFileRoute("/editoria/$slug")({
 });
 
 function CategoryPage() {
-  const { category, articles } = Route.useLoaderData();
+  const { category, articles, banners } = Route.useLoaderData();
   return (
     <main className="container-editorial py-10">
       <nav aria-label="Navegação estrutural" className="text-sm text-muted-foreground">
         <Link to="/" className="hover:text-primary">Início</Link> / {category.name}
       </nav>
       <h1 className="mt-6 font-display text-4xl font-bold">{category.name}</h1>
+      <BannerSlot banners={banners.top} placement="top" />
       {articles.length > 0 ? (
         <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((article, index) => <ArticleCard key={article.id} article={article} priority={index === 0} />)}
         </div>
       ) : <p className="mt-6 text-muted-foreground">Ainda não há reportagens publicadas nesta editoria.</p>}
+      <BannerSlot banners={banners.bottom} placement="bottom" />
     </main>
   );
 }

@@ -1,8 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { createPublicClient } from "./public-client.server";
-import { ARTICLE_SELECT, type Article, type SocialLinks } from "./editorial.types";
+import { ARTICLE_SELECT, type Advertisement, type Article, type SocialLinks } from "./editorial.types";
 import { resolveMediaUrl, resolveRecordMedia } from "./media.server";
+import { organizeBanners } from "./banners.shared";
 
 function required<T>(data: T | null, error: { message: string } | null) {
   if (error) throw new Error(error.message);
@@ -57,10 +58,26 @@ export const getCategoryData = createServerFn({ method: "GET" })
     const category = await supabase.from("categories").select("id,name,slug,kind,position,visible").eq("slug", data.slug).eq("kind", data.kind).eq("visible", true).maybeSingle();
     if (category.error) throw new Error(category.error.message);
     if (!category.data) return null;
-    const articles = await supabase.from("articles").select(ARTICLE_SELECT).eq("status", "published").eq("category_id", category.data.id).order("published_at", { ascending: false }).limit(50);
+    const [articles, adLinks] = await Promise.all([
+      supabase.from("articles").select(ARTICLE_SELECT).eq("status", "published").eq("category_id", category.data.id).order("published_at", { ascending: false }).limit(50),
+      supabase.from("ad_categories").select("ad_id").eq("category_id", category.data.id),
+    ]);
+    if (adLinks.error) throw new Error(adLinks.error.message);
+    const adIds = [...new Set((adLinks.data ?? []).map((link) => link.ad_id))];
+    let banners: Advertisement[] = [];
+    if (adIds.length) {
+      const ads = await supabase.from("ads").select("id,name,image_url,target_url,placement,active,position").in("id", adIds).eq("active", true).order("placement").order("position").order("id");
+      if (ads.error) throw new Error(ads.error.message);
+      const resolved = await Promise.all((ads.data ?? []).map(async (banner) => {
+        const imageUrl = await resolveMediaUrl(banner.image_url);
+        return imageUrl ? { ...banner, image_url: imageUrl } : null;
+      }));
+      banners = resolved.filter((banner): banner is Advertisement => banner !== null);
+    }
     return {
       category: category.data,
       articles: (await resolveRecordMedia((required(articles.data, articles.error) ?? []) as unknown as Article[])) as Article[],
+      banners: organizeBanners(banners),
     };
   });
 
