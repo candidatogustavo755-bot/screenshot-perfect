@@ -226,7 +226,7 @@ function BannerForm({ banner, placement, categories, pending, error, onCancel, o
         <Label htmlFor="banner-image-url">Imagem do banner — URL</Label>
         <Input id="banner-image-url" type="url" value={imageUrl} onChange={(event) => setImageUrl(event.target.value)} placeholder="https://..." />
         <p className="text-xs text-muted-foreground">Ou selecione um arquivo abaixo. O arquivo enviado substitui a URL ao salvar.</p>
-        <Input id="banner-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(event) => setFile(event.target.files?.[0] ?? null)} className="h-auto py-2" />
+        <Input id="banner-image-file" aria-label="Arquivo de imagem do banner" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(event) => setFile(event.target.files?.[0] ?? null)} className="h-auto py-2" />
         {file && <p className="text-xs text-muted-foreground">Arquivo selecionado: {file.name}</p>}
         {previewUrl && <img src={previewUrl} alt="Prévia do banner" width={800} height={200} className="max-h-36 w-full border bg-secondary object-contain" />}
       </div>
