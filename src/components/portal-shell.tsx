@@ -44,7 +44,8 @@ export function PortalShell({ children }: { children: ReactNode }) {
               <nav aria-label="Menu lateral" className="mt-6 overflow-y-auto border-t pt-3">
                 {side.map((item) => <PortalLink key={item.id} destination={item.destination} onClick={() => setOpen(false)} className="block border-b py-3 font-serif text-xl hover:text-primary">{item.label}</PortalLink>)}
                 <PortalLink destination="/envie-sua-materia" onClick={() => setOpen(false)} className="block border-b py-3 font-serif text-xl hover:text-primary">Envie sua Matéria</PortalLink>
-                <PortalLink destination="/equipes" onClick={() => setOpen(false)} className="block py-3 font-serif text-xl hover:text-primary">Equipes</PortalLink>
+                <PortalLink destination="/equipes" onClick={() => setOpen(false)} className="block border-b py-3 font-serif text-xl hover:text-primary">Equipes</PortalLink>
+                <Link to="/admin" onClick={() => setOpen(false)} className="block py-3 font-serif text-xl hover:text-primary">Admin</Link>
               </nav>
             </Dialog.Content>
           </Dialog.Portal>
@@ -72,7 +73,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
       </div>
       <div className="container-editorial flex flex-wrap gap-x-6 gap-y-3 border-t border-ink-foreground/15 py-6 text-xs text-ink-foreground/65">
         {[["termos-de-uso","Termos de Uso"],["politica-de-privacidade","Política de Privacidade"],["contato","Contato"],["publicidade","Publicidade"]].map(([slug,label]) => slug && <Link key={slug} to="/institucional/$slug" params={{ slug }} className="hover:text-ink-foreground">{label}</Link>)}
-        <Link to="/equipes" className="hover:text-ink-foreground">Equipes</Link><span className="sm:ml-auto">© JORNAL POPULAR. Todos os direitos reservados.</span>
+        <Link to="/equipes" className="hover:text-ink-foreground">Equipes</Link><Link to="/admin" className="hover:text-ink-foreground">Admin</Link><span className="sm:ml-auto">© JORNAL POPULAR. Todos os direitos reservados.</span>
       </div>
     </footer>
     <LiveMiniPlayer live={layout.live} />
