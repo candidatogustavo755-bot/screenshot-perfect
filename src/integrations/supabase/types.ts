@@ -1179,6 +1179,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_audience_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       can_publish: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {
